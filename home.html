@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131c">
+  <title>RF Sentinel | Contactless Care Monitoring</title>
+  <style>
+    :root { color-scheme: dark; --ink:#edf7f8; --muted:#91a7b1; --cyan:#72dfe5; --green:#67dda2; --amber:#ffc261; --stroke:rgba(157,203,215,.14); }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; background:radial-gradient(circle at 78% 34%,rgba(69,153,162,.16),transparent 28rem),radial-gradient(circle at 12% 82%,rgba(38,95,120,.15),transparent 30rem),#07131c; }
+    a { color:inherit; text-decoration:none; }
+    .shell { width:min(1440px,100%); min-height:100vh; margin:auto; padding:22px clamp(20px,5vw,72px); }
+    nav { display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:11px; }
+    .brand-mark { width:40px; height:40px; display:grid; place-items:center; border:1px solid rgba(114,223,229,.24); border-radius:12px; background:rgba(114,223,229,.07); color:var(--cyan); }
+    .brand-mark svg { width:22px; }
+    .brand-name { font-size:14px; font-weight:760; letter-spacing:.14em; }
+    .brand-sub { margin-top:3px; color:var(--muted); font-size:10px; }
+    .nav-actions { display:flex; align-items:center; gap:9px; }
+    .nav-link { padding:10px 12px; color:#aec0c7; font-size:12px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:43px; padding:0 17px; border:1px solid rgba(114,223,229,.28); border-radius:10px; background:linear-gradient(135deg,#65cad1,#72dfe5); color:#07171d; font-size:12px; font-weight:760; box-shadow:0 12px 32px rgba(72,185,194,.12); transition:.18s ease; }
+    .button:hover { transform:translateY(-1px); filter:brightness(1.05); }
+    .button.secondary { border-color:var(--stroke); background:rgba(255,255,255,.035); color:#cbdbe0; box-shadow:none; }
+    main { min-height:calc(100vh - 86px); display:grid; grid-template-columns:minmax(0,.92fr) minmax(420px,1.08fr); align-items:center; gap:clamp(30px,7vw,90px); }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; margin-bottom:19px; color:#8bdad7; font:10px ui-monospace,Consolas,monospace; letter-spacing:.14em; }
+    .eyebrow i { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); }
+    h1 { max-width:650px; margin:0; font-size:clamp(44px,6vw,78px); line-height:.96; letter-spacing:-.055em; font-weight:590; }
+    h1 span { color:#83ced2; }
+    .lead { max-width:590px; margin:24px 0 30px; color:var(--muted); font-size:clamp(15px,1.4vw,18px); line-height:1.65; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; }
+    .metrics { display:flex; flex-wrap:wrap; gap:28px; margin-top:38px; }
+    .metric { padding-left:12px; border-left:1px solid rgba(114,223,229,.19); }
+    .metric strong { display:block; font-size:17px; }
+    .metric span { display:block; margin-top:4px; color:#7f99a4; font-size:10px; }
+    .visual { position:relative; min-height:520px; display:grid; place-items:center; }
+    .orb { position:absolute; width:430px; height:430px; border-radius:50%; background:radial-gradient(circle,rgba(93,190,193,.14),rgba(93,190,193,.03) 48%,transparent 69%); border:1px solid rgba(114,223,229,.07); }
+    .room-card { position:relative; width:min(520px,100%); aspect-ratio:1.16; overflow:hidden; border:1px solid var(--stroke); border-radius:22px; background:linear-gradient(145deg,rgba(24,48,60,.88),rgba(9,25,35,.96)); box-shadow:0 30px 80px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.025); perspective:700px; }
+    .room-card::before { content:""; position:absolute; left:12%; right:12%; bottom:18%; height:46%; border:1px solid rgba(157,203,215,.12); transform:rotateX(58deg) rotateZ(-2deg); background:linear-gradient(rgba(157,203,215,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(157,203,215,.07) 1px,transparent 1px); background-size:32px 32px; border-radius:8px; }
+    .bed { position:absolute; left:9%; bottom:19%; width:34%; height:27%; border:1px solid rgba(157,203,215,.16); border-radius:8px; background:linear-gradient(145deg,#1f3b48,#122936); box-shadow:12px 12px 30px rgba(0,0,0,.18); }
+    .bed::after { content:""; position:absolute; right:8%; top:18%; width:22%; height:55%; border-radius:5px; background:#b8cbd1; opacity:.65; }
+    .resident { position:absolute; right:29%; bottom:25%; width:13%; height:24%; border-radius:50% 50% 35% 35%; background:#94c3c5; box-shadow:0 16px 25px rgba(0,0,0,.22); }
+    .resident::before { content:""; position:absolute; width:48%; aspect-ratio:1; left:26%; top:-34%; border-radius:50%; background:#b2d1d0; }
+    .resident::after { content:""; position:absolute; left:-65%; top:45%; width:230%; height:13%; border-radius:99px; background:#78aeb1; transform:rotate(-18deg); }
+    .scan { position:absolute; right:15%; top:16%; width:170px; height:170px; border:1px solid rgba(114,223,229,.22); border-radius:50%; box-shadow:inset 0 0 28px rgba(114,223,229,.05); }
+    .scan::before,.scan::after { content:""; position:absolute; border:1px solid rgba(114,223,229,.13); border-radius:50%; inset:20%; }
+    .scan::after { inset:40%; background:var(--cyan); box-shadow:0 0 18px var(--cyan); }
+    .status-card { position:absolute; left:5%; top:7%; min-width:190px; padding:12px 13px; border:1px solid rgba(114,223,229,.17); border-radius:11px; background:rgba(6,18,26,.82); backdrop-filter:blur(10px); }
+    .status-card small { color:#829ba5; font:9px ui-monospace,Consolas,monospace; letter-spacing:.1em; }
+    .status-card strong { display:block; margin-top:7px; color:#ddf3f3; font-size:12px; }
+    .status-card strong i { display:inline-block; width:6px; height:6px; margin-right:6px; border-radius:50%; background:var(--green); box-shadow:0 0 9px var(--green); }
+    .alert-card { position:absolute; right:4%; bottom:5%; display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid rgba(255,194,97,.22); border-radius:11px; background:rgba(43,35,20,.88); backdrop-filter:blur(10px); color:#ead99f; }
+    .alert-card i { width:7px; height:31px; border-radius:5px; background:var(--amber); }
+    .alert-card span { display:block; color:#a6b5b2; font-size:9px; }
+    .alert-card strong { display:block; margin-top:3px; font-size:11px; }
+    @media(max-width:900px){ main{grid-template-columns:1fr;padding:70px 0 30px}.visual{min-height:430px}h1{max-width:600px}}
+    @media(max-width:560px){.shell{padding:16px}.nav-link{display:none}main{padding-top:48px}h1{font-size:43px}.visual{min-height:360px}.orb{width:310px;height:310px}.room-card{aspect-ratio:.96}.metrics{gap:16px}.metric{width:28%}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav>
+      <a class="brand" href="/" aria-label="RF Sentinel home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 9a13 13 0 0 1 18 0M6.5 12.5a8 8 0 0 1 11 0M10 16a3 3 0 0 1 4 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <span><span class="brand-name">RF SENTINEL</span><span class="brand-sub" style="display:block">Care monitoring lab</span></span>
+      </a>
+      <div class="nav-actions"><a class="nav-link" href="/dashboard">Live dashboard</a><a class="button secondary" href="/login">Sign in</a></div>
+    </nav>
+    <main>
+      <section>
+        <div class="eyebrow"><i></i> CONTACTLESS ACTIVITY MONITORING</div>
+        <h1>Safer rooms.<br><span>Earlier insight.</span></h1>
+        <p class="lead">Monitor elder movement with room-scale RF simulation, live activity classification, and a clear caregiver alert feed.</p>
+        <div class="hero-actions"><a class="button" href="/dashboard">Open live dashboard <span aria-hidden="true">→</span></a><a class="button secondary" href="/login">Caregiver sign in</a></div>
+        <div class="metrics"><div class="metric"><strong>50 Hz</strong><span>CSI sampling</span></div><div class="metric"><strong>3D</strong><span>room scenario</span></div><div class="metric"><strong>Live</strong><span>caregiver alerts</span></div></div>
+      </section>
+      <section class="visual" aria-label="Illustration of a monitored room">
+        <div class="orb"></div>
+        <div class="room-card">
+          <div class="status-card"><small>RF ROOM LINK</small><strong><i></i> Monitoring Resident R003</strong></div>
+          <div class="scan"></div><div class="bed"></div><div class="resident"></div>
+          <div class="alert-card"><i></i><div><span>ACTIVITY STATE</span><strong>Normal gait</strong></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

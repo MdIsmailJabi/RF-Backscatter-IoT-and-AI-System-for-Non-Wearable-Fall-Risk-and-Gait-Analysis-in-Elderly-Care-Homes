@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131c">
+  <title>Sign in | RF Sentinel</title>
+  <style>
+    :root { color-scheme:dark; font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:#edf7f8; background:radial-gradient(circle at 18% 20%,rgba(58,133,146,.16),transparent 26rem),radial-gradient(circle at 85% 80%,rgba(38,95,120,.13),transparent 30rem),#07131c; }
+    a { color:inherit; text-decoration:none; }
+    .shell { width:min(1180px,100%); min-height:100vh; margin:auto; display:grid; grid-template-columns:1fr 420px; align-items:center; gap:clamp(30px,8vw,110px); padding:24px clamp(20px,5vw,64px); }
+    .brand { position:absolute; top:22px; left:clamp(20px,5vw,64px); display:flex; align-items:center; gap:11px; }
+    .brand-mark { width:40px; height:40px; display:grid; place-items:center; border:1px solid rgba(114,223,229,.24); border-radius:12px; background:rgba(114,223,229,.07); color:#72dfe5; }
+    .brand-mark svg { width:22px; }
+    .brand-name { font-size:14px; font-weight:760; letter-spacing:.14em; }
+    .brand-sub { display:block; margin-top:3px; color:#91a7b1; font-size:10px; }
+    .story { max-width:520px; }
+    .story-label { color:#82d3d4; font:10px ui-monospace,Consolas,monospace; letter-spacing:.14em; }
+    .story h1 { margin:18px 0 16px; font-size:clamp(38px,5vw,62px); line-height:1; letter-spacing:-.05em; font-weight:590; }
+    .story p { max-width:470px; color:#91a7b1; font-size:15px; line-height:1.7; }
+    .story-list { display:flex; gap:8px; margin-top:28px; }
+    .story-list span { border:1px solid rgba(157,203,215,.12); border-radius:99px; padding:8px 10px; color:#9fb4bc; font-size:9px; letter-spacing:.06em; }
+    .card { width:100%; padding:28px; border:1px solid rgba(157,203,215,.14); border-radius:18px; background:linear-gradient(145deg,rgba(18,38,49,.96),rgba(10,24,33,.98)); box-shadow:0 28px 70px rgba(0,0,0,.28); }
+    .card h2 { margin:0 0 6px; font-size:22px; }
+    .card-copy { margin:0 0 24px; color:#91a7b1; font-size:12px; }
+    label { display:block; margin:16px 0 7px; color:#b2c4ca; font-size:10px; font-weight:650; letter-spacing:.06em; }
+    input { width:100%; height:48px; border:1px solid rgba(157,203,215,.16); border-radius:10px; outline:none; padding:0 42px 0 12px; background:rgba(5,17,24,.72); color:#edf7f8; font:13px Inter,ui-sans-serif,system-ui,sans-serif; transition:.18s ease; }
+    input:focus { border-color:rgba(114,223,229,.55); box-shadow:0 0 0 3px rgba(114,223,229,.07); }
+    .field { position:relative; }
+    .password-toggle { position:absolute; right:8px; top:8px; width:32px; height:32px; border:0; border-radius:7px; color:#89a0a9; background:transparent; cursor:pointer; }
+    .form-row { display:flex; align-items:center; justify-content:space-between; margin:13px 0 18px; color:#91a7b1; font-size:10px; }
+    .remember { display:flex; align-items:center; gap:7px; }
+    .remember input { width:13px; height:13px; accent-color:#72dfe5; }
+    .form-row a { color:#82d3d4; }
+    .submit { width:100%; height:48px; border:1px solid rgba(114,223,229,.28); border-radius:10px; background:linear-gradient(135deg,#65cad1,#72dfe5); color:#07171d; font-size:12px; font-weight:760; cursor:pointer; }
+    .divider { display:flex; align-items:center; gap:10px; margin:18px 0; color:#718894; font-size:9px; }
+    .divider::before,.divider::after { content:""; height:1px; flex:1; background:rgba(157,203,215,.1); }
+    .back { display:block; text-align:center; color:#91a7b1; font-size:10px; }
+    .error { display:none; margin:12px 0 0; border:1px solid rgba(255,103,119,.22); border-radius:8px; padding:9px; color:#ffadb7; background:rgba(255,103,119,.07); font-size:10px; }
+    .error.show { display:block; }
+    @media(max-width:850px){.shell{grid-template-columns:1fr;justify-items:center;padding-top:110px}.story{display:none}}
+    @media(max-width:480px){.shell{padding:100px 16px 20px}.brand{left:16px}.card{padding:22px 18px}}
+  </style>
+</head>
+<body>
+  <a class="brand" href="/" aria-label="RF Sentinel home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 9a13 13 0 0 1 18 0M6.5 12.5a8 8 0 0 1 11 0M10 16a3 3 0 0 1 4 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg></span>
+    <span><span class="brand-name">RF SENTINEL</span><span class="brand-sub">Care monitoring lab</span></span>
+  </a>
+  <div class="shell">
+    <section class="story"><div class="story-label">CAREGIVER WORKSPACE</div><h1>One room.<br>One clear view.</h1><p>Review resident activity, see model confidence, and acknowledge alerts from a single live monitoring workspace.</p><div class="story-list"><span>ACTIVITY 3D</span><span>CSI SIGNAL</span><span>ALERT FEED</span></div></section>
+    <main class="card">
+      <h2>Welcome back</h2><p class="card-copy">Sign in to open the caregiver dashboard.</p>
+      <form id="login-form">
+        <label for="email">EMAIL ADDRESS</label><input id="email" name="email" type="email" autocomplete="email" placeholder="caregiver@example.com" required>
+        <label for="password">PASSWORD</label><div class="field"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button class="password-toggle" id="password-toggle" type="button" aria-label="Show password">◎</button></div>
+        <div class="form-row"><label class="remember" for="remember"><input id="remember" type="checkbox"> Remember me</label><a href="#" id="forgot-link">Forgot password?</a></div>
+        <button class="submit" type="submit">Sign in</button><div class="error" id="error" role="alert">Enter an email address and password to continue.</div>
+      </form>
+      <div class="divider">DEMO ACCESS</div><a class="back" href="/">← Return to home</a>
+    </main>
+  </div>
+  <script>
+    const password=document.getElementById("password"),toggle=document.getElementById("password-toggle"),error=document.getElementById("error");
+    toggle.addEventListener("click",()=>{const visible=password.type==="text";password.type=visible?"password":"text";toggle.setAttribute("aria-label",visible?"Show password":"Hide password")});
+    document.getElementById("forgot-link").addEventListener("click",(event)=>{event.preventDefault();error.textContent="Contact your workspace administrator to reset a password.";error.classList.add("show")});
+    document.getElementById("login-form").addEventListener("submit",(event)=>{event.preventDefault();const email=document.getElementById("email");if(!email.checkValidity()||!password.value){error.textContent="Enter a valid email address and password.";error.classList.add("show");return}window.location.href="/dashboard"});
+  </script>
+</body>
+</html>

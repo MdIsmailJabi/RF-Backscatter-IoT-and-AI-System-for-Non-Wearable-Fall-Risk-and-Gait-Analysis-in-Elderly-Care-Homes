@@ -1,0 +1,8 @@
+{
+  "name": "rf-fall-sim-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "three": "0.188.0"
+  }
+}
